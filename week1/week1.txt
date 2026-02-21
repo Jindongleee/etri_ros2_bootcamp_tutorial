@@ -1,0 +1,67 @@
+- ROS 탄생 배경
+
+    1. OS가 아닌 미들웨어(RMW)임 
+    2. hardware abstraction, low-level device control, message-passing (ROS 메시지 프로토콜)
+        -> Plumbing + Tools Capabilities + Eco
+
+    DDS = "실시간" 분산 시스템에서 데이터를 교환하고 통신하기 위한 미들웨어 표준 -> 종류는 많음(FASTRTPS DDS, RTI Context DDS, OpenSplice DDS)
+
+
+    제일 중요한 것은
+
+    Middleware -> Client Wrapper -> User App
+
+    Client Wrapper -> Python Client(rclpy)
+                -> C++ Client(rclcpp)
+                -> Third-party clients(Java, Ada)
+
+    MoveIt2 -> motion planner 해줌
+
+    ros-dep init  -> 패키지들의 의존성을 보장?
+
+- ROS2 Build System
+
+    Ros2 는 CMake 기반의 ament라는 Build System 을 사용
+    CMake -> Cpp
+    ament -> Cpp + Python
+
+- Ros 주요 용어 정리
+
+    노드: 최소 단위의 실행 가능한 프로세스 (쪼갤수록 관리가 편하다)
+
+    실행파일 (executable): 실행 가능한 프로그램 -> 노드가 포함될 수 있고, ROS가 아닌 외부 프로그램을 같이 연결해서 실행할 수 있음
+        HOW? abc.py에 노드도 만들고 다른 프로그램들도 넣어서 -> 실행 = executable
+
+    패키지: 노드들을 공유 및 배포하기 위한 묶음 = 네임스페이스
+
+    메시지: 노드와 노드 사이에 주고 받는 데이터
+        - 토픽: 비동기식 단반향 메시지 송수신 방식
+        - 메시지: 동기식 양방향 메시지 송수신 방식
+        - 액션: 비동기식 양방향 메시지 송수신 방식
+
+    노드 - 노드 <- Node communication Middleware
+
+    워크스페이스  (한번에 빌드 단 모두 연관이 있어야함)
+            - src
+                - 패키지 1
+                    - executable
+                    - executable
+                - 패키지 2
+                - 패키지 3
+
+    "모든 패키지는 src 밑에" 생성한다.
+
+[
+    패지키 생성 -> package.xml(필요한 의존성 담아야함)을 ros dep이 읽는다 && setup.py에 패키지에서 내가 만든 executable을 알려줘야한다.
+        where? entry_points에 넣어줘야함
+
+    * C++ package를 만들어야하는 상황 -> CMakeLists.txt  && package.xml
+
+    컴파일과 등록은 구분 되어야한다. 
+
+    colcon build(빌드) -> source install/setup.bash(등록)
+
+
+]
+
+rclpy.spin(node) -> 계속 돎

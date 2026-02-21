@@ -1,0 +1,18 @@
+[Action]
+    1. Action은 수행 시간이 긴 tasks를 처리하기 위한 ROS2 유형
+        - Preemptable: Action이 수행되는 동안 "실행 취소"가 가능
+        - Feedback: Action이 수행되는 동안 server는 client를 보낼 수 있다.
+
+Action은 만들려면 함수로 만들어야한다. (서비스, 토픽 같이 들어가야하기 떄문에)
+
+excute_callback -> goal hand가 결국 goal 처리
+
+action은 goal을 사용자에게 받고 response는 성공에 대한 응답, Feedback에는 뭐 goal까지의 거리 등 목표 달성 혹은 예외 상황을 위한 처리하기
+
+현재는 action에 sec(시용자에게 받는 요청) = request, status(현재 상태) = response, feedback
+
+[Param]
+
+node의 파라미터를 조절할 수 있으며, dump, load로 파라미터 조절 가능
+
+get (디폴트 값), set(내가 세팅한 값), 

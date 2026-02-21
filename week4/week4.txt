@@ -1,0 +1,7 @@
+Robot Motion Planning
+
+- 입력: 현재상태, 목표상태(언어) 및 환경정보(obstacles, constraints)
+- 출력: action sequence
+
+Robot Control
+
